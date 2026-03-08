@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Landing Screen */
+        #landing-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #d4a5b8 0%, #c9899f 50%, #b87890 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: pointer;
+            transition: opacity 0.8s ease-out;
+            overflow: hidden;
+        }
+
+        #landing-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .bg-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('alice-rabbit.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.6;
+            z-index: 0;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .clock {
+            font-size: 2rem;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: rotate 20s linear infinite, float 5s ease-in-out infinite;
+        }
+
+        .clock-1 { top: 10%; left: 10%; animation-delay: 0s; }
+        .clock-2 { top: 15%; right: 15%; animation-delay: 2s; }
+        .clock-3 { bottom: 20%; left: 20%; animation-delay: 4s; }
+
+        .card {
+            font-size: 2.5rem;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: cardFloat 8s ease-in-out infinite, rotate 15s linear infinite;
+        }
+
+        .card-1 { top: 20%; left: 15%; animation-delay: 0s; }
+        .card-2 { top: 60%; right: 10%; animation-delay: 3s; }
+        .card-3 { bottom: 15%; left: 30%; animation-delay: 6s; }
+
+        .butterfly {
+            font-size: 1.5rem;
+            animation: butterflyFly 10s ease-in-out infinite;
+        }
+
+        .butterfly-1 { top: 25%; left: 20%; animation-delay: 0s; }
+        .butterfly-2 { top: 40%; right: 25%; animation-delay: 2s; }
+        .butterfly-3 { top: 15%; left: 50%; animation-delay: 4s; }
+        .butterfly-4 { bottom: 30%; right: 20%; animation-delay: 6s; }
+
+        .mushroom {
+            font-size: 2rem;
+            animation: mushroomPulse 4s ease-in-out infinite;
+        }
+
+        .mushroom-1 { bottom: 10%; left: 5%; animation-delay: 0s; }
+        .mushroom-2 { bottom: 5%; right: 15%; animation-delay: 1s; }
+        .mushroom-3 { bottom: 15%; left: 15%; animation-delay: 2s; }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            animation: sparkleAnim 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        @keyframes butterflyFly {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -20px) rotate(10deg); }
+            50% { transform: translate(0, -40px) rotate(0deg); }
+            75% { transform: translate(-20px, -20px) rotate(-10deg); }
+        }
+
+        @keyframes mushroomPulse {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        @keyframes sparkleAnim {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .photo-container {
+            position: relative;
+            width: 90%;
+            max-width: 400px;
+            margin-bottom: 40px;
+            z-index: 10;
+            animation: photoPulse 2s ease-in-out infinite;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(255, 255, 255, 0.3);
+            border: 3px solid rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes photoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .click-text {
+            color: #fff;
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 182, 193, 0.6);
+            animation: textGlow 1.5s ease-in-out infinite;
+            padding: 0 20px;
+            z-index: 10;
+        }
+
+        @keyframes textGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .click-hint {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            margin-top: 20px;
+            opacity: 0.7;
+            animation: bounce 1s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Main Content */
+        #main-content {
+            opacity: 0;
+            transition: opacity 1s ease-in;
+            pointer-events: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #2d1b4e 0%, #4a2c5a 50%, #1a0033 100%);
+            overflow: hidden;
+        }
+
+        #main-content.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .petals-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            top: -50px;
+            font-size: 1.5rem;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg) translateX(0);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) translateX(100px);
+                opacity: 0.3;
+            }
+        }
+
+        #text-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #FF69B4;
+            text-shadow: 0 0 10px #FF69B4, 0 0 20px #FF69B4, 0 0 30px #FF1493;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .word {
+            font-size: 5rem;
+            font-weight: bold;
+            opacity: 0;
+            display: block;
+            margin: 15px 0;
+            transition: opacity 2s ease-in-out;
+        }
+
+        .heart {
+            font-size: 6rem;
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin-left: 20px;
+            vertical-align: middle;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            14% {
+                transform: scale(1.3);
+            }
+            28% {
+                transform: scale(1);
+            }
+            42% {
+                transform: scale(1.2);
+            }
+            70% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .click-text { font-size: 1.5rem; }
+            .word { font-size: 3rem; }
+            .heart { font-size: 4rem; }
+            .clock { font-size: 1.5rem; }
+            .card { font-size: 2rem; }
+            .petal { font-size: 1.2rem; }
+        }
+
+        .flowers-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .flower {
+            position: absolute;
+            opacity: 0;
+            animation: drawFlower 4s ease-out forwards;
+        }
+
+        .flower svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.6));
+        }
+
+        @keyframes drawFlower {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            50% {
+                opacity: 0.5;
+            }
+            100% {
+                opacity: 0.4;
+                transform: scale(1) rotate(360deg);
+            }
+        }
+
+        .flower-1 { top: 10%; left: 5%; width: 120px; height: 120px; animation-delay: 2s; }
+        .flower-2 { top: 15%; right: 8%; width: 100px; height: 100px; animation-delay: 4s; }
+        .flower-3 { bottom: 15%; left: 10%; width: 110px; height: 110px; animation-delay: 6s; }
+        .flower-4 { bottom: 10%; right: 5%; width: 130px; height: 130px; animation-delay: 8s; }
+        .flower-5 { top: 50%; left: 3%; width: 90px; height: 90px; animation-delay: 10s; }
+        .flower-6 { top: 40%; right: 3%; width: 95px; height: 95px; animation-delay: 12s; }
+        .flower-7 { top: 70%; left: 15%; width: 80px; height: 80px; animation-delay: 14s; }
+        .flower-8 { top: 5%; left: 50%; width: 100px; height: 100px; animation-delay: 16s; }
+    </style>
+</head>
+<body>
+    <!-- Landing Screen -->
+    <div id="landing-screen">
+        <div class="bg-image"></div>
+
+        <div class="floating-element clock clock-1">🕰️</div>
+        <div class="floating-element clock clock-2">⏰</div>
+        <div class="floating-element clock clock-3">🕐</div>
+
+        <div class="floating-element card card-1">🂱</div>
+        <div class="floating-element card card-2">🂾</div>
+        <div class="floating-element card card-3">🃁</div>
+
+        <div class="floating-element butterfly butterfly-1">🦋</div>
+        <div class="floating-element butterfly butterfly-2">🦋</div>
+        <div class="floating-element butterfly butterfly-3">🦋</div>
+        <div class="floating-element butterfly butterfly-4">🦋</div>
+
+        <div class="floating-element mushroom mushroom-1">🍄</div>
+        <div class="floating-element mushroom mushroom-2">🍄</div>
+        <div class="floating-element mushroom mushroom-3">🍄</div>
+
+        <div class="sparkle" style="top: 20%; left: 30%; animation-delay: 0s;"></div>
+        <div class="sparkle" style="top: 60%; left: 10%; animation-delay: 0.5s;"></div>
+        <div class="sparkle" style="top: 40%; right: 20%; animation-delay: 1s;"></div>
+        <div class="sparkle" style="bottom: 20%; left: 50%; animation-delay: 1.5s;"></div>
+        <div class="sparkle" style="top: 10%; right: 40%; animation-delay: 2s;"></div>
+        <div class="sparkle" style="bottom: 30%; right: 10%; animation-delay: 2.5s;"></div>
+
+        <div class="photo-container">
+            <img src="landing-photo.jpg" alt="Photo">
+        </div>
+        <div class="click-text">КЛИКАЙ,<br>БРАТИШКА</div>
+        <div class="click-hint">✦ нажми на экран ✦</div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content">
+        <div class="petals-container" id="petalsContainer"></div>
+
+        <div class="flowers-container">
+            <div class="flower flower-1">
+                <svg viewBox="0 0 100 100">
+                    <g fill="#FF69B4">
+                        <circle cx="50" cy="30" r="12" opacity="0.8"/>
+                        <circle cx="70" cy="50" r="12" opacity="0.8"/>
+                        <circle cx="50" cy="70" r="12" opacity="0.8"/>
+                        <circle cx="30" cy="50" r="12" opacity="0.8"/>
+                        <circle cx="60" cy="35" r="12" opacity="0.8"/>
+                        <circle cx="65" cy="60" r="12" opacity="0.8"/>
+                        <circle cx="40" cy="65" r="12" opacity="0.8"/>
+                        <circle cx="35" cy="40" r="12" opacity="0.8"/>
+                        <circle cx="50" cy="50" r="15" fill="#FF1493"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="flower flower-2">
+                <svg viewBox="0 0 100 100">
+                    <g fill="#FFB6C1">
+                        <circle cx="50" cy="25" r="14" opacity="0.8"/>
+                        <circle cx="75" cy="50" r="14" opacity="0.8"/>
+                        <circle cx="50" cy="75" r="14" opacity="0.8"/>
+                        <circle cx="25" cy="50" r="14" opacity="0.8"/>
+                        <circle cx="50" cy="50" r="16" fill="#FF69B4"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="flower flower-3">
+                <svg viewBox="0 0 100 100">
+                    <g fill="#FF1493">
+                        <ellipse cx="50" cy="20" rx="10" ry="20" opacity="0.8"/>
+                        <ellipse cx="70" cy="40" rx="10" ry="20" opacity="0.8" transform="rotate(45 70 40)"/>
+                        <ellipse cx="80" cy="60" rx="10" ry="20" opacity="0.8" transform="rotate(90 80 60)"/>
+                        <ellipse cx="60" cy="85" rx="10" ry="20" opacity="0.8" transform="rotate(135 60 85)"/>
+                        <ellipse cx="40" cy="85" rx="10" ry="20" opacity="0.8" transform="rotate(180 40 85)"/>
+                        <ellipse cx="20" cy="60" rx="10" ry="20" opacity="0.8" transform="rotate(225 20 60)"/>
+                        <ellipse cx="30" cy="40" rx="10" ry="20" opacity="0.8" transform="rotate(270 30 40)"/>
+                        <circle cx="50" cy="55" r="12" fill="#FF69B4"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="flower flower-4">
+                <svg viewBox="0 0 100 100">
+                    <g fill="#FF69B4">
+                        <path d="M50 20 Q60 40 50 50 Q40 40 50 20" opacity="0.8"/>
+                        <path d="M70 40 Q60 50 50 50 Q60 60 70 40" opacity="0.8"/>
+                        <path d="M75 65 Q60 60 50 55 Q60 70 75 65" opacity="0.8"/>
+                        <path d="M50 85 Q45 65 50 55 Q40 70 50 85" opacity="0.8"/>
+                        <path d="M25 65 Q40 65 50 60 Q35 55 25 65" opacity="0.8"/>
+                        <path d="M25 40 Q40 45 50 50 Q35 40 25 40" opacity="0.8"/>
+                        <circle cx="50" cy="52" r="14" fill="#FF1493"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="flower flower-5">
+                <svg viewBox="0 0 100 100">
+                    <g fill="#FFB6C1">
+                        <circle cx="50" cy="30" r="10" opacity="0.8"/>
+                        <circle cx="68" cy="45" r="10" opacity="0.8"/>
+                        <circle cx="62" cy="68" r="10" opacity="0.8"/>
+                        <circle cx="38" cy="68" r="10" opacity="0.8"/>
+                        <circle cx="32" cy="45" r="10" opacity="0.8"/>
+                        <circle cx="50" cy="50" r="12" fill="#FF69B4"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="flower flower-6">
+                <svg viewBox="0 0 100 100">
+                    <g fill="#FF1493">
+                        <circle cx="50" cy="28" r="11" opacity="0.8"/>
+                        <circle cx="72" cy="48" r="11" opacity="0.8"/>
+                        <circle cx="65" cy="72" r="11" opacity="0.8"/>
+                        <circle cx="35" cy="72" r="11" opacity="0.8"/>
+                        <circle cx="28" cy="48" r="11" opacity="0.8"/>
+                        <circle cx="50" cy="50" r="13" fill="#FF69B4"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="flower flower-7">
+                <svg viewBox="0 0 100 100">
+                    <g fill="#FF69B4">
+                        <ellipse cx="50" cy="25" rx="8" ry="18" opacity="0.8"/>
+                        <ellipse cx="68" cy="42" rx="8" ry="18" opacity="0.8" transform="rotate(72 68 42)"/>
+                        <ellipse cx="62" cy="68" rx="8" ry="18" opacity="0.8" transform="rotate(144 62 68)"/>
+                        <ellipse cx="38" cy="68" rx="8" ry="18" opacity="0.8" transform="rotate(216 38 68)"/>
+                        <ellipse cx="32" cy="42" rx="8" ry="18" opacity="0.8" transform="rotate(288 32 42)"/>
+                        <circle cx="50" cy="50" r="11" fill="#FF1493"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="flower flower-8">
+                <svg viewBox="0 0 100 100">
+                    <g fill="#FFB6C1">
+                        <circle cx="50" cy="32" r="9" opacity="0.8"/>
+                        <circle cx="66" cy="46" r="9" opacity="0.8"/>
+                        <circle cx="60" cy="66" r="9" opacity="0.8"/>
+                        <circle cx="40" cy="66" r="9" opacity="0.8"/>
+                        <circle cx="34" cy="46" r="9" opacity="0.8"/>
+                        <circle cx="50" cy="50" r="11" fill="#FF69B4"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+        <div id="text-container">
+            <span class="word" id="word1">Мамуля,</span>
+            <span class="word" id="word2">с 8 марта!! <span class="heart">💗</span></span>
+        </div>
+    </div>
+
+    <script>
+        const landingScreen = document.getElementById('landing-screen');
+        const mainContent = document.getElementById('main-content');
+
+        landingScreen.addEventListener('click', function() {
+            landingScreen.classList.add('hidden');
+
+            setTimeout(() => {
+                landingScreen.style.display = 'none';
+                mainContent.classList.add('visible');
+                showNextWord();
+            }, 800);
+        });
+
+        const petalsContainer = document.getElementById('petalsContainer');
+        const petalEmojis = ['🌸', '🌺', '🌹', '🌷', ''];
+
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            petal.style.fontSize = (Math.random() * 1 + 1) + 'rem';
+            petal.style.opacity = Math.random() * 0.5 + 0.3;
+
+            petalsContainer.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 10000);
+        }
+
+        setInterval(createPetal, 300);
+
+        const words = [
+            document.getElementById('word1'),
+            document.getElementById('word2')
+        ];
+
+        let currentIndex = 0;
+        function showNextWord() {
+            if (currentIndex < words.length) {
+                words[currentIndex].style.opacity = '1';
+                currentIndex++;
+                setTimeout(showNextWord, 1500);
+            }
+        }
+    </script>
+</body>
+</html>
